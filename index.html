@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Download extensions from the Chrome Web Store</title>
+<link rel="icon" href="icons/icon32.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f2f5f3;
+    --surface: #ffffff;
+    --ink: #16211c;
+    --muted: #55645d;
+    --line: #c3cec8;
+    --accent: #0a6b4c;
+    --accent-hover: #085a40;
+    --on-accent: #ffffff;
+    --error: #a8321f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111614;
+      --surface: #1a211e;
+      --ink: #e6ede9;
+      --muted: #9baaa3;
+      --line: #3a4641;
+      --accent: #5fd0a3;
+      --accent-hover: #7bdcb5;
+      --on-accent: #07271b;
+      --error: #ff9d8a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: clamp(32px, 12vh, 128px) 20px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 {
+    margin: 0 0 28px;
+    font-size: clamp(26px, 5vw, 34px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  label { display: block; margin-bottom: 8px; font-weight: 600; }
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+  }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  input[aria-invalid="true"] { border-color: var(--error); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .message { min-height: 24px; margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  .message.error { color: var(--error); }
+
+  .result { margin-top: 20px; }
+  .link {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font: 13px/1.6 Consolas, ui-monospace, monospace;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .link mark { background: none; color: var(--accent); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .button {
+    padding: 11px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button:hover { border-color: var(--accent-hover); color: var(--accent-hover); }
+  .button.primary { background: var(--accent); color: var(--on-accent); }
+  .button.primary:hover { background: var(--accent-hover); }
+
+  .version { margin: 40px 0 0; color: var(--muted); font-size: 13px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Download extensions from the Chrome Web Store</h1>
+
+  <form id="form" autocomplete="off">
+    <label for="source">Extension link</label>
+    <input id="source" type="text" inputmode="url" spellcheck="false" autofocus
+           placeholder="https://chromewebstore.google.com/detail/…" aria-describedby="message">
+    <p class="message" id="message" aria-live="polite"></p>
+  </form>
+
+  <section class="result" id="result" aria-label="Download link" hidden>
+    <div class="link" id="link"></div>
+    <div class="actions">
+      <a class="button primary" id="download" rel="noreferrer">Download .crx</a>
+      <button class="button" id="copy" type="button">Copy link</button>
+    </div>
+  </section>
+
+  <p class="version" id="version"></p>
+</main>
+
+<script src="crx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

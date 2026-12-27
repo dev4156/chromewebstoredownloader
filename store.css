@@ -1,0 +1,16 @@
+#crx-download-button {
+  height: 40px;
+  margin: 0 12px 0 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 20px;
+  background: #0a6b4c;
+  color: #fff;
+  font: 500 14px/40px "Google Sans", Roboto, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+}
+#crx-download-button:hover { background: #085a40; }
+#crx-download-button:focus-visible { outline: 2px solid #0a6b4c; outline-offset: 2px; }
+h1 > #crx-download-button { margin: 0 0 0 16px; }
